@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Tools** | Python (data pipeline and build), D3.js, JavaScript |
+| **Tools** | Python (data pipeline, build and tests), pytest, D3.js, GitHub Actions |
 | **Data** | 71 indicators, 20 FY27 forecasts, 3 credit ratings, each with a source link |
 | **Sources** | Bangladesh Bank, BBS, EPB, Finance Division, IMF, World Bank, ADB, Fitch, Moody's, S&P |
 | **Period** | Dec 2025–Dec 2026 (FY26 and the first months of FY27) |
@@ -66,12 +66,22 @@ data/forecasts_fy27.csv      20 FY27 forecasts by institution
 data/credit_ratings.csv      Moody's, S&P and Fitch ratings and outlooks
 scripts/build_data.py        builds data/indicators.csv
 scripts/build_dashboard.py   embeds the CSVs into the page and writes dashboard/index.html
+tests/                       pytest checks: every figure is numeric, dated and sourced; the dashboard builds
 dashboard/page.html          page template: layout, styles and D3 chart code
 dashboard/index.html         the finished, self-contained dashboard
 screenshots/                 tab images
 ```
 
 To open the dashboard, download `dashboard/index.html` and open it in a browser. To rebuild it after changing the data, run `python scripts/build_dashboard.py dashboard/index.html` from the repository root.
+
+## Tests
+
+13 pytest checks run on GitHub Actions on every push. They confirm that every figure has a unique key, a numeric value, an ISO date and a source link, that the headline numbers match their sources, and that the built dashboard is up to date with the data.
+
+```
+pip install -r requirements-dev.txt
+pytest -q
+```
 
 ## Method
 
