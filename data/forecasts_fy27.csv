@@ -1,21 +1,21 @@
-key,series,label,date,value,unit,source_url
-fc_gdp_fy27_imf_weo,Forecast GDP growth,IMF (Oct 2026 WEO),2026-10-13,3.2,%,https://thefinancialexpress.com.bd/economy/imf-further-cuts-bangladeshs-fy27-growth-forecast-to-32pc
-fc_gdp_fy27_wb,Forecast GDP growth,World Bank (Oct 2026),2026-10-06,3.4,%,https://en.prothomalo.com/business/local/qgylemzmn1
-fc_gdp_fy27_adb_dec,Forecast GDP growth,ADB (Dec 2026),2026-12-09,3.5,%,https://thefinancialexpress.com.bd/bangladesh/adb-lowers-bangladeshs-fy27-growth-forecast-to-35pc
-fc_gdp_fy27_fitch,Forecast GDP growth,Fitch (May 2026),2026-05-13,3.5,%,https://online-d11.thedailystar.net/business/economy/news/fitch-revises-bangladesh-outlook-negative-amid-middle-east-fallout-4175171
-fc_gdp_fy27_moodys,Forecast GDP growth,Moody's (Sep 2026),2026-09-15,4.3,%,https://unb.com.bd/category/Business/moodys-upgrades-bangladeshs-outlook-to-stable-from-negative-affirms-b2-rating/195440
-fc_gdp_fy27_bids_ged,Forecast GDP growth,BIDS-GED model (Dec 2026),2026-12-07,4.4,%,https://thefinancialexpress.com.bd/home/private-consumption-may-push-gdp-growth-to-44pc-in-fy27
-fc_gdp_fy27_bb,Forecast GDP growth,Bangladesh Bank (Jul 2026),2026-07-01,6.1,%,https://www.thedailystar.net/business/news/bb-sticks-tight-monetary-policy-inflation-stays-high-4212646
-fc_gdp_fy27_budget,Forecast GDP growth,Government budget target,2026-06-11,6.5,%,https://www.dhakatribune.com/amp/business/412268/budget-fy27-what-kind-of-budget-is-bangladesh
-fc_gdp_fy28_wb,Forecast GDP growth FY28,World Bank (Oct 2026) FY28,2026-10-06,3.9,%,https://en.prothomalo.com/business/local/qgylemzmn1
-fc_cpi_fy27_imf_weo,Forecast inflation,IMF (Oct 2026 WEO),2026-10-13,10.9,%,https://thefinancialexpress.com.bd/economy/imf-further-cuts-bangladeshs-fy27-growth-forecast-to-32pc
-fc_cpi_fy27_adb_dec,Forecast inflation,ADB (Dec 2026),2026-12-09,9.5,%,https://thefinancialexpress.com.bd/bangladesh/adb-lowers-bangladeshs-fy27-growth-forecast-to-35pc
-fc_cpi_fy27_moodys,Forecast inflation,Moody's (Sep 2026),2026-09-15,9.0,%,https://unb.com.bd/category/Business/moodys-upgrades-bangladeshs-outlook-to-stable-from-negative-affirms-b2-rating/195440
-fc_cpi_fy27_fitch,Forecast inflation,Fitch (May 2026),2026-05-13,9.0,%,https://online-d11.thedailystar.net/business/economy/news/fitch-revises-bangladesh-outlook-negative-amid-middle-east-fallout-4175171
-fc_cpi_fy27_wb,Forecast inflation,World Bank (Oct 2026),2026-10-06,8.6,%,https://en.prothomalo.com/business/local/qgylemzmn1
-fc_cpi_fy27_bids_ged,Forecast inflation,BIDS-GED model (Dec 2026),2026-12-07,7.1,%,https://thefinancialexpress.com.bd/home/private-consumption-may-push-gdp-growth-to-44pc-in-fy27
-fc_cpi_fy27_bb_target,Forecast inflation,Bangladesh Bank target,2026-07-01,7.5,%,https://www.thedailystar.net/business/news/bb-sticks-tight-monetary-policy-inflation-stays-high-4212646
-fc_ca_fy27_imf,Forecast current account,IMF (Oct 2026),2026-10-15,-2.1,% of GDP,https://thefinancialexpress.com.bd/trade/current-account-deficit-this-fiscal-may-redouble
-fc_ca_fy27_adb,Forecast current account,ADB (Sep 2026),2026-09-23,-0.6,% of GDP,https://thefinancialexpress.com.bd/economy/adb-lowers-bangladeshs-growth-forecast-to-40-per-cent-in-fy2027
-fc_def_fy27_budget,Forecast fiscal deficit,Government FY27 budget,2026-06-10,3.6,% of GDP,https://www.dhakatribune.com/amp/business/412267/budget-fy27-record-budget-high-stakes-test-for
-fc_def_3yr_sp,Forecast fiscal deficit,S&P (Jul 2026) next 3 years,2026-07-27,4.7,% of GDP,https://www.thedailystar.net/business/economy/news/sp-revises-bangladesh-outlook-negative-4235001
+key,series,label,date,value,unit,source_url,ref
+fc_gdp_fy27_imf_weo,Forecast GDP growth,IMF (Oct 2026 WEO),2026-10-13,3.2,%,https://thefinancialexpress.com.bd/economy/imf-further-cuts-bangladeshs-fy27-growth-forecast-to-32pc,37
+fc_gdp_fy27_wb,Forecast GDP growth,World Bank (Oct 2026),2026-10-06,3.4,%,https://en.prothomalo.com/business/local/qgylemzmn1,19
+fc_gdp_fy27_adb_dec,Forecast GDP growth,ADB (Dec 2026),2026-12-09,3.5,%,https://thefinancialexpress.com.bd/bangladesh/adb-lowers-bangladeshs-fy27-growth-forecast-to-35pc,32
+fc_gdp_fy27_fitch,Forecast GDP growth,Fitch (May 2026),2026-05-13,3.5,%,https://online-d11.thedailystar.net/business/economy/news/fitch-revises-bangladesh-outlook-negative-amid-middle-east-fallout-4175171,29
+fc_gdp_fy27_moodys,Forecast GDP growth,Moody's (Sep 2026),2026-09-15,4.3,%,https://unb.com.bd/category/Business/moodys-upgrades-bangladeshs-outlook-to-stable-from-negative-affirms-b2-rating/195440,47
+fc_gdp_fy27_bids_ged,Forecast GDP growth,BIDS-GED model (Dec 2026),2026-12-07,4.4,%,https://thefinancialexpress.com.bd/home/private-consumption-may-push-gdp-growth-to-44pc-in-fy27,39
+fc_gdp_fy27_bb,Forecast GDP growth,Bangladesh Bank (Jul 2026),2026-07-01,6.1,%,https://www.thedailystar.net/business/news/bb-sticks-tight-monetary-policy-inflation-stays-high-4212646,26
+fc_gdp_fy27_budget,Forecast GDP growth,Government budget target,2026-06-11,6.5,%,https://www.dhakatribune.com/amp/business/412268/budget-fy27-what-kind-of-budget-is-bangladesh,11
+fc_gdp_fy28_wb,Forecast GDP growth FY28,World Bank (Oct 2026) FY28,2026-10-06,3.9,%,https://en.prothomalo.com/business/local/qgylemzmn1,19
+fc_cpi_fy27_imf_weo,Forecast inflation,IMF (Oct 2026 WEO),2026-10-13,10.9,%,https://thefinancialexpress.com.bd/economy/imf-further-cuts-bangladeshs-fy27-growth-forecast-to-32pc,37
+fc_cpi_fy27_adb_dec,Forecast inflation,ADB (Dec 2026),2026-12-09,9.5,%,https://thefinancialexpress.com.bd/bangladesh/adb-lowers-bangladeshs-fy27-growth-forecast-to-35pc,32
+fc_cpi_fy27_moodys,Forecast inflation,Moody's (Sep 2026),2026-09-15,9.0,%,https://unb.com.bd/category/Business/moodys-upgrades-bangladeshs-outlook-to-stable-from-negative-affirms-b2-rating/195440,47
+fc_cpi_fy27_fitch,Forecast inflation,Fitch (May 2026),2026-05-13,9.0,%,https://online-d11.thedailystar.net/business/economy/news/fitch-revises-bangladesh-outlook-negative-amid-middle-east-fallout-4175171,29
+fc_cpi_fy27_wb,Forecast inflation,World Bank (Oct 2026),2026-10-06,8.6,%,https://en.prothomalo.com/business/local/qgylemzmn1,19
+fc_cpi_fy27_bids_ged,Forecast inflation,BIDS-GED model (Dec 2026),2026-12-07,7.1,%,https://thefinancialexpress.com.bd/home/private-consumption-may-push-gdp-growth-to-44pc-in-fy27,39
+fc_cpi_fy27_bb_target,Forecast inflation,Bangladesh Bank target,2026-07-01,7.5,%,https://www.thedailystar.net/business/news/bb-sticks-tight-monetary-policy-inflation-stays-high-4212646,26
+fc_ca_fy27_imf,Forecast current account,IMF (Oct 2026),2026-10-15,-2.1,% of GDP,https://thefinancialexpress.com.bd/trade/current-account-deficit-this-fiscal-may-redouble,34
+fc_ca_fy27_adb,Forecast current account,ADB (Sep 2026),2026-09-23,-0.6,% of GDP,https://thefinancialexpress.com.bd/economy/adb-lowers-bangladeshs-growth-forecast-to-40-per-cent-in-fy2027,33
+fc_def_fy27_budget,Forecast fiscal deficit,Government FY27 budget,2026-06-10,3.6,% of GDP,https://www.dhakatribune.com/amp/business/412267/budget-fy27-record-budget-high-stakes-test-for,10
+fc_def_3yr_sp,Forecast fiscal deficit,S&P (Jul 2026) next 3 years,2026-07-27,4.7,% of GDP,https://www.thedailystar.net/business/economy/news/sp-revises-bangladesh-outlook-negative-4235001,31

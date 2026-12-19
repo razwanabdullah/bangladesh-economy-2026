@@ -50,3 +50,10 @@ def test_headline_figures():
     assert by_key["rem_fy26"] == 35.56
     assert by_key["infl_2026_11"] == 7.97
     assert by_key["npl_2026_09"] == 33.8
+
+
+def test_every_row_cites_a_reference():
+    ids = {r["id"] for r in rows("references.csv")}
+    for name in FILES + ["credit_ratings.csv"]:
+        for r in rows(name):
+            assert r["ref"] in ids, r

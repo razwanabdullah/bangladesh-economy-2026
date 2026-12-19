@@ -1,5 +1,5 @@
 """Builds data/indicators.csv: one row per figure, with its date, unit and source link.
-Run from the repository root: python scripts/build_data.py"""
+Run from the repository root: python scripts/build_data.py, then python scripts/build_references.py to add reference numbers."""
 import csv
 S={
 'bss_infl':'https://www.dhakatribune.com/business/426955/inflation-eases-further-in-november-to-7.97%25',

@@ -53,6 +53,8 @@
 .bd-table td{padding:8px;border-bottom:1px solid var(--color-border-line)}
 .bd-err{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .bd-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.bd-refs{margin:0;padding-left:1.8em;display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.45}
+.bd-refs a{color:inherit;word-break:break-all}.bd-refs i{color:var(--color-fg)}
 .bd-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-md)}
 @media print{.bd-tabs,.bd-toolbar .bd-seg{display:none}.bd-section{break-before:page}}
 </style>
@@ -269,8 +271,11 @@
         <li><b>Growth is expected to pick up.</b> The World Bank sees growth rising to <span data-draw="v" data-ds="fc" data-key="fc_gdp_fy28_wb" data-ms="fc" data-mw="key=fc_gdp_fy28_wb">—</span> in FY28. With bank reform and better energy supply, Bangladesh's young workforce and record remittances can take it well beyond that.</li>
       </ul>
     </div>
+    <h2 class="bd-h2" id="references">References</h2>
+    <p class="bd-note">Numbers in square brackets in chart tooltips refer to this list. All pages accessed 19 December 2026.</p>
+    <ol class="bd-refs" data-draw="refs" data-source="refs"></ol>
     <details class="bd-note"><summary>Sources and method</summary>
-      <p>Figures come from Bangladesh Bank, BBS, EPB, the Finance Division, the IMF, the World Bank, ADB, Fitch, Moody's and S&amp;P, as reported by BSS, The Daily Star, Dhaka Tribune, The Financial Express, TBS, UNB, bdnews24 and Prothom Alo between Dec 2025 and Dec 2026. Every row's source link is in Sources beside the page. The forecast range covers the IMF, World Bank, ADB, Fitch and Moody's. Only months with a published reading are plotted, and lines run point to point between them. Public data only: no bank or employer data is used.</p>
+      <p>Figures come from Bangladesh Bank, BBS, EPB, the Finance Division, the IMF, the World Bank, ADB, Fitch, Moody's and S&amp;P, as reported by BSS, The Daily Star, Dhaka Tribune, The Financial Express, TBS, UNB, bdnews24 and Prothom Alo between Dec 2025 and Dec 2026. Every figure is numbered against the References list above, and each row's source link is also in Sources beside the page. The forecast range covers the IMF, World Bank, ADB, Fitch and Moody's. Only months with a published reading are plotted, and lines run point to point between them. Public data only: no bank or employer data is used.</p>
     </details>
   </section>
 
@@ -290,7 +295,7 @@ window.BD = (function(){
   }
   function fmt(r){return r?fmtv(+r.value,r.unit):'—';}
   function tip(box){let t=box.querySelector('.bd-tip');if(!t){t=document.createElement('div');t.className='bd-tip';t.hidden=true;box.appendChild(t);}return t;}
-  function showTip(box,t,x,y,title,val){t.replaceChildren();const a=document.createElement('div');a.className='t';a.textContent=title;const b=document.createElement('div');b.textContent=val;t.append(a,b);t.hidden=false;const bw=box.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(0,Math.min(bw-tw,x-tw/2))+'px';t.style.top=Math.max(0,y-t.offsetHeight-10)+'px';}
+  function showTip(box,t,x,y,title,val,ref){t.replaceChildren();const a=document.createElement('div');a.className='t';a.textContent=title+(ref?'  ['+ref+']':'');const b=document.createElement('div');b.textContent=val;t.append(a,b);t.hidden=false;const bw=box.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(0,Math.min(bw-tw,x-tw/2))+'px';t.style.top=Math.max(0,y-t.offsetHeight-10)+'px';}
   function fail(el,d){
     if(d.status==='loading')return true;
     el.classList.remove('dash-skeleton');
@@ -450,7 +455,7 @@ dash.draw('line', el=>{
   svg.append('rect').attr('x',m.l).attr('y',0).attr('width',W-m.l-m.r+8).attr('height',H-m.b).attr('fill','transparent')
    .on('pointermove',ev=>{const [mx,my]=d3.pointer(ev);let best=null,bd=1e18;all.forEach(p=>{const dd=Math.abs(x(p.d)-mx)+Math.abs(y(p.v)-my)*0.15;if(dd<bd){bd=dd;best=p;}});if(!best)return;
      cross.style('display',null).attr('x1',x(best.d)).attr('x2',x(best.d));focus.style('display',null).attr('cx',x(best.d)).attr('cy',y(best.v));
-     BD.showTip(el,t,x(best.d),y(best.v),best.r.series+' · '+d3.utcFormat('%d %b %Y')(best.d),BD.fmt(best.r));})
+     BD.showTip(el,t,x(best.d),y(best.v),best.r.series+' · '+d3.utcFormat('%d %b %Y')(best.d),BD.fmt(best.r),best.r.ref);})
    .on('pointerleave',()=>{t.hidden=true;focus.style('display','none');cross.style('display','none');});
 });
 
@@ -468,7 +473,7 @@ function hbars(el,data,hiFn){
   svg.append('g').selectAll('rect').data(data).join('rect').attr('x',x0).attr('y',p=>y(p.n)).attr('height',y.bandwidth()).attr('width',W-m.r-x0).attr('rx',y.bandwidth()/2).style('fill','var(--cds-chart-grid)').style('opacity',0.6);
   const bars=svg.append('g').selectAll('rect').data(data).join('rect').attr('x',x0).attr('y',p=>y(p.n)).attr('height',y.bandwidth()).attr('rx',y.bandwidth()/2).style('fill',col)
     .attr('width',p=>anim?0:Math.max(y.bandwidth(),x(p.v)-x0))
-    .on('pointermove',(ev,p)=>BD.showTip(el,t,x(p.v),y(p.n),p.r.label||p.n,BD.fmt(p.r))).on('pointerleave',()=>{t.hidden=true;});
+    .on('pointermove',(ev,p)=>BD.showTip(el,t,x(p.v),y(p.n),p.r.label||p.n,BD.fmt(p.r),p.r.ref)).on('pointerleave',()=>{t.hidden=true;});
   if(anim)bars.transition().duration(750).delay((p,i)=>i*60).ease(d3.easeCubicOut).attr('width',p=>Math.max(y.bandwidth(),x(p.v)-x0));
   svg.append('g').selectAll('text').data(data).join('text').attr('x',x0-12).attr('y',p=>y(p.n)+y.bandwidth()/2).attr('dy','0.35em').attr('text-anchor','end').style('fill',p=>hiFn(p)?'var(--color-fg)':null).text(p=>p.n);
   svg.append('g').selectAll('text').data(data).join('text').attr('x',p=>Math.max(x0+y.bandwidth(),x(p.v))+8).attr('y',p=>y(p.n)+y.bandwidth()/2).attr('dy','0.35em').style('fill','var(--color-fg)').style('font-weight','600').text(p=>BD.fmt(p.r));
@@ -496,7 +501,7 @@ dash.draw('bars', el=>{
   const path=p=>{const x0=x(p.n),x1=x0+x.bandwidth(),y0=y(0),y1=y(p.v);const rr=Math.min(r,(y0-y1)/2);return `M${x0},${y0}V${y1+rr}Q${x0},${y1} ${x0+rr},${y1}H${x1-rr}Q${x1},${y1} ${x1},${y1+rr}V${y0}Z`;};
   const zero=p=>{const x0=x(p.n),x1=x0+x.bandwidth(),y0=y(0);return `M${x0},${y0}V${y0}H${x1}V${y0}Z`;};
   const bars=svg.append('g').selectAll('path').data(data).join('path').attr('d',p=>anim?zero(p):path(p)).style('fill',col)
-    .on('pointermove',(ev,p)=>BD.showTip(el,t,x(p.n)+x.bandwidth()/2,y(p.v),p.r.label+' · '+p.n,BD.fmt(p.r))).on('pointerleave',()=>{t.hidden=true;});
+    .on('pointermove',(ev,p)=>BD.showTip(el,t,x(p.n)+x.bandwidth()/2,y(p.v),p.r.label+' · '+p.n,BD.fmt(p.r),p.r.ref)).on('pointerleave',()=>{t.hidden=true;});
   if(anim)bars.transition().duration(750).delay((p,i)=>i*90).ease(d3.easeCubicOut).attr('d',path);
   svg.append('g').selectAll('text').data(data).join('text').attr('x',p=>x(p.n)+x.bandwidth()/2).attr('y',p=>y(p.v)-8).attr('text-anchor','middle').style('fill','var(--color-fg)').style('font-weight','600').style('font-size','13px').text(p=>BD.fmt(p.r));
 });
@@ -516,5 +521,22 @@ dash.draw('ratings', tb=>{
   tb.replaceChildren();
   if(d.status!=='ok'){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.className='bd-err';td.textContent=d.status==='error'?'Ratings could not load.':'—';tr.appendChild(td);tb.appendChild(tr);return;}
   d.data.forEach(r=>{const tr=document.createElement('tr');[r.agency,r.rating,r.outlook,d3.utcFormat('%d %b %Y')(new Date(r.action_date+'T00:00:00Z'))].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2&&/Negative/.test(v))td.className='bd-bad';if(i===2&&/Stable/.test(v))td.className='bd-good';tr.appendChild(td);});tb.appendChild(tr);});
+});
+
+dash.draw('refs', ol=>{
+  const d=dash.data('refs');
+  if(d.status==='loading')return;
+  ol.classList.remove('dash-skeleton');
+  ol.replaceChildren();
+  if(d.status!=='ok'){const li=document.createElement('li');li.className='bd-err';li.textContent=d.status==='error'?'References could not load.':'—';ol.appendChild(li);return;}
+  [...d.data].sort((a,b)=>+a.id-+b.id).forEach(r=>{
+    const li=document.createElement('li');li.value=+r.id;
+    li.append(document.createTextNode(r.outlet+'. '));
+    const t=document.createElement('i');t.textContent='"'+r.title+'"';li.append(t);
+    li.append(document.createTextNode('. '));
+    if(/^https?:\/\//.test(r.url)){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent=r.url;li.append(a);}else li.append(document.createTextNode(r.url));
+    li.append(document.createTextNode('. Accessed '+r.accessed+'.'));
+    ol.appendChild(li);
+  });
 });
 </script>

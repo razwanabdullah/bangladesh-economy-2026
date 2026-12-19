@@ -4,7 +4,7 @@ import csv,json,re,sys
 import os
 D=os.path.join(os.path.dirname(__file__),'..')+'/'
 def rows(p): return list(csv.DictReader(open(D+p)))
-data={'ind':rows('data/indicators.csv'),'fc':rows('data/forecasts_fy27.csv'),'ratings':rows('data/credit_ratings.csv')}
+data={'ind':rows('data/indicators.csv'),'fc':rows('data/forecasts_fy27.csv'),'ratings':rows('data/credit_ratings.csv'),'refs':rows('data/references.csv')}
 page=open(D+'dashboard/page.html').read()
 page=re.sub(r'<meta name="dash-[^>]*>\n','',page)
 tokens='''
@@ -41,8 +41,8 @@ new MutationObserver(m=>{if(m.some(x=>x.attributeName==='hidden'&&!x.target.hidd
 # sources list
 srcs=sorted({r['source_url'] for k in ('ind','fc','ratings') for r in data[k]})
 srchtml='<details class="bd-note bd-src"><summary>All source links ('+str(len(srcs))+')</summary><ul class="bd-list">'+''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{re.sub(r"^https?://(www\.)?","",u)[:90]}</a></li>' for u in srcs)+'</ul></details>'
-page=page.replace('<p class="bd-foot">', srchtml+'\n  <p class="bd-foot">')
-page=page.replace('Every row\'s source link is in Sources beside the page.','Every figure links to its source in the list at the foot of this page.')
+
+page=page.replace(', and each row\'s source link is also in Sources beside the page.','.')
 title='Bangladesh economy 2026: review and FY27 outlook'
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Razwan Abdullah</title>

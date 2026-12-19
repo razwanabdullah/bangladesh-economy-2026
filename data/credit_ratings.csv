@@ -1,4 +1,4 @@
-agency,rating,outlook,action_date,source_url
-Moody's,B2,Stable (raised from Negative),2026-09-15,https://www.fxempire.com/credit-ratings/bangladesh
-S&P,B+,Negative,2026-07-27,https://www.fxempire.com/credit-ratings/bangladesh
-Fitch,B+,Negative,2026-05-13,https://www.fxempire.com/credit-ratings/bangladesh
+agency,rating,outlook,action_date,source_url,ref
+Moody's,B2,Stable (raised from Negative),2026-09-15,https://www.fxempire.com/credit-ratings/bangladesh,17
+S&P,B+,Negative,2026-07-27,https://www.fxempire.com/credit-ratings/bangladesh,17
+Fitch,B+,Negative,2026-05-13,https://www.fxempire.com/credit-ratings/bangladesh,17
