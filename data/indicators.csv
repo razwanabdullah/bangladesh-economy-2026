@@ -1,0 +1,72 @@
+key,series,label,date,value,unit,source_url
+infl_2025_11,Inflation,Point-to-point inflation,2025-11-30,8.29,%,https://thefinancialexpress.com.bd/economy/easing-non-food-prices-pull-november-inflation-below-8pc
+infl_2025_12,Inflation,Point-to-point inflation,2025-12-31,8.49,%,https://tradingeconomics.com/bangladesh/inflation-cpi/news/507947
+infl_2026_04,Inflation,Point-to-point inflation,2026-04-30,8.59,%,https://cpd.org.bd/resources/2026/06/Bangladesh-Macroeconomic-Pulse_March-2026-May-2026.pdf
+infl_2026_09,Inflation,Point-to-point inflation,2026-09-30,8.34,%,https://www.bssnews.net/business/443836
+infl_2026_10,Inflation,Point-to-point inflation,2026-10-31,8.27,%,https://www.bssnews.net/business/443836
+infl_2026_11,Inflation,Point-to-point inflation,2026-11-30,7.97,%,https://www.dhakatribune.com/business/426955/inflation-eases-further-in-november-to-7.97%25
+infl_target,Inflation target,Bangladesh Bank FY27 inflation target,2026-07-01,7.5,%,https://www.dhakatribune.com/business/banks/420526/bb-decides-to-keep-policy-interest-rate-unchanged
+infl_avg12,Inflation 12m avg,12-month average inflation (Dec 2025–Nov 2026),2026-11-30,8.63,%,https://thefinancialexpress.com.bd/economy/easing-non-food-prices-pull-november-inflation-below-8pc
+wage_2026_11,Wage growth,Wage rate index growth,2026-11-30,7.71,%,https://thefinancialexpress.com.bd/economy/easing-non-food-prices-pull-november-inflation-below-8pc
+rate_2025_12,Policy rate,Repo rate,2025-12-31,10,%,https://online-d11.thedailystar.net/business/news/bangladesh-bank-holds-key-rate-10-cuts-deposit-rate-spur-lending-4101786
+rate_2026_02,Policy rate,Repo rate,2026-02-09,10,%,https://online-d11.thedailystar.net/business/news/bangladesh-bank-holds-key-rate-10-cuts-deposit-rate-spur-lending-4101786
+rate_2026_06,Policy rate,Repo rate,2026-06-30,10,%,https://bdnews24.com/economy/861d4ef966d4
+rate_2026_08,Policy rate,Repo rate,2026-08-02,9.5,%,https://www.thedailystar.net/business/banking/news/bb-cuts-policy-rate-95-after-2-years-4236481
+rate_2026_09,Policy rate,Repo rate,2026-09-23,9.5,%,https://www.dhakatribune.com/business/banks/420526/bb-decides-to-keep-policy-interest-rate-unchanged
+rate_2026_12,Policy rate,Repo rate,2026-12-15,9.5,%,https://www.dhakatribune.com/business/banks/420526/bb-decides-to-keep-policy-interest-rate-unchanged
+pc_2025_11,Private credit growth,"Private sector credit growth, year on year",2025-11-30,6.58,%,https://www.tbsnews.net/node/1443971
+pc_2025_12,Private credit growth,"Private sector credit growth, year on year",2025-12-31,6.2,%,https://www.tbsnews.net/node/1443971
+pc_2026_01,Private credit growth,"Private sector credit growth, year on year",2026-01-31,6.03,%,https://www.tbsnews.net/node/1443971
+pc_2026_02,Private credit growth,"Private sector credit growth, year on year",2026-02-28,6.03,%,https://www.tbsnews.net/node/1443971
+pc_2026_03,Private credit growth,"Private sector credit growth, year on year",2026-03-31,4.72,%,https://thefinancialexpress.com.bd/trade/private-credit-growth-stuck-below-50pc-for-6-months
+pc_2026_04,Private credit growth,"Private sector credit growth, year on year",2026-04-30,4.75,%,https://thefinancialexpress.com.bd/trade/private-credit-growth-stuck-below-50pc-for-6-months
+pc_2026_05,Private credit growth,"Private sector credit growth, year on year",2026-05-31,4.98,%,https://thefinancialexpress.com.bd/trade/private-credit-growth-stuck-below-50pc-for-6-months
+pc_2026_06,Private credit growth,"Private sector credit growth, year on year",2026-06-30,4.47,%,https://thefinancialexpress.com.bd/trade/private-credit-growth-stuck-below-50pc-for-6-months
+pc_2026_07,Private credit growth,"Private sector credit growth, year on year",2026-07-31,4.62,%,https://thefinancialexpress.com.bd/trade/private-credit-growth-stuck-below-50pc-for-6-months
+pc_2026_08,Private credit growth,"Private sector credit growth, year on year",2026-08-31,4.75,%,https://thefinancialexpress.com.bd/trade/private-credit-growth-stuck-below-50pc-for-6-months
+pc_2026_09,Private credit growth,"Private sector credit growth, year on year",2026-09-30,4.17,%,https://www.dhakatribune.com/business/423630/private-sector-credit-growth-dips-further-in
+pc_target,Private credit target,Bangladesh Bank target for Dec 2026,2026-12-31,6.8,%,https://www.dhakatribune.com/amp/business/417028/private-sector-credit-growth-drops-to-33-year-low
+npl_2025_03,NPL ratio,"Non-performing loans, share of all loans",2025-03-31,24.13,%,https://www.dhakatribune.com/business/banks/397364/reforms-mergers-remain-crucial-to-solving-our
+npl_2025_09,NPL ratio,"Non-performing loans, share of all loans",2025-09-30,35.73,%,https://bdnews24.com/economy/fg26snac8k
+npl_2025_12,NPL ratio,"Non-performing loans, share of all loans",2025-12-31,30.6,%,https://online91.thedailystar.net/business/bangladesh-budget-2026-27/news/bnps-first-budget-20-years-cabinet-approves-proposed-budget-4196156
+npl_2026_06,NPL ratio,"Non-performing loans, share of all loans",2026-06-30,32.78,%,https://www.dhakatribune.com/business/419008/bangladesh-ranks-1-globally-for-npls
+npl_2026_09,NPL ratio,"Non-performing loans, share of all loans",2026-09-30,33.8,%,https://bdnews24.com/economy/fg26snac8k
+npl_amt_2026_09,NPL amount,Non-performing loans,2026-09-30,6.27,Tk trn,https://unb.com.bd/category/Business/over-one-third-of-bank-loans-now-classified-as-bad-as-npls-hit-tk-627-lakh-crore/201090
+resg_2025_12,Gross reserves,Gross foreign exchange reserves,2025-12-30,33.18,$ bn,https://observerbd.com/news/560435
+resg_2026_03,Gross reserves,Gross foreign exchange reserves,2026-03-29,33.99,$ bn,https://unb.com.bd/subcategory/63/Remittance
+resg_2026_06,Gross reserves,Gross foreign exchange reserves,2026-06-28,36.31,$ bn,https://thefinancialexpress.com.bd/economy/bangladesh/remittances-grow-176pc-to-record-3534b-in-fy26
+resg_2026_12,Gross reserves,Gross foreign exchange reserves,2026-12-14,34.15,$ bn,https://unb.com.bd/category/Business/forex-reserves-climb-to-3415bn-on-steady-fy27-remittance-inflow/202868
+resb_2025_12,Reserves (BPM6),Reserves under IMF BPM6 method,2025-12-30,28.51,$ bn,https://www.thedailystar.net/business/news/gross-forex-reserves-cross-33b-after-three-years-4071056
+resb_2026_03,Reserves (BPM6),Reserves under IMF BPM6 method,2026-03-29,29.29,$ bn,https://unb.com.bd/subcategory/63/Remittance
+resb_2026_11a,Reserves (BPM6),Reserves under IMF BPM6 method,2026-11-10,30.12,$ bn,https://asianews.network/?p=318632
+resb_2026_11b,Reserves (BPM6),Reserves under IMF BPM6 method,2026-11-24,29.53,$ bn,https://asianews.network/?p=318632
+resb_2026_12,Reserves (BPM6),Reserves under IMF BPM6 method,2026-12-14,29.23,$ bn,https://unb.com.bd/category/Business/forex-reserves-climb-to-3415bn-on-steady-fy27-remittance-inflow/202868
+rem_fy25,Remittances,FY25,2025-06-30,30.33,$ bn,https://www.bssnews.net/business/401609
+rem_fy26,Remittances,FY26,2026-06-30,35.56,$ bn,https://www.bssnews.net/business/401609
+rem_growth_fy26,Remittance growth,FY26 growth,2026-06-30,17.3,%,https://www.bssnews.net/business/401609
+rem_2026_03,Remittance month,"March 2026, record month",2026-03-31,3.75,$ bn,https://www.bssnews.net/business/373618
+exp_fy25,Exports,FY25,2025-06-30,48.28,$ bn,https://www.tbsnews.net/node/1478001
+exp_fy26,Exports,FY26,2026-06-30,48.0,$ bn,https://www.tbsnews.net/node/1478001
+exp_growth_fy26,Export growth,FY26 growth,2026-06-30,-0.58,%,https://www.tbsnews.net/node/1478001
+rmg_fy26,RMG exports,FY26 garment exports,2026-06-30,38.7,$ bn,https://thefinancialexpress.com.bd/trade/tail-end-upturn-keeps-exports-afloat
+expq1_fy26,Exports Q1,Q1 FY26 (Jul–Sep 2025),2025-09-30,12.31,$ bn,https://www.bssnews.net/business/430410
+expq1_fy27,Exports Q1,Q1 FY27 (Jul–Sep 2026),2026-09-30,13.09,$ bn,https://www.bssnews.net/business/430410
+expq1_growth,Export growth Q1,Q1 FY27 growth,2026-09-30,6.34,%,https://www.bssnews.net/business/430410
+gdp_fy23,GDP growth,FY23,2023-06-30,5.8,%,https://www.imf.org/-/media/files/publications/cr/2026/english/1bgdea2026001-source-pdf.pdf
+gdp_fy24,GDP growth,FY24,2024-06-30,4.2,%,https://www.imf.org/-/media/files/publications/cr/2026/english/1bgdea2026001-source-pdf.pdf
+gdp_fy25,GDP growth,FY25,2025-06-30,3.7,%,https://www.imf.org/-/media/files/publications/cr/2026/english/1bgdea2026001-source-pdf.pdf
+gdp_fy26_bbs,GDP FY26 estimate,BBS (provisional),2026-06-30,4.14,%,https://www.thedailystar.net/business/news/adb-cuts-bangladeshs-economic-growth-forecast-45-4219651
+gdp_fy26_adb,GDP FY26 estimate,ADB,2026-06-30,3.7,%,https://www.thedailystar.net/business/news/adb-cuts-bangladeshs-economic-growth-forecast-45-4219651
+gdp_fy26_wb,GDP FY26 estimate,World Bank,2026-06-30,3.4,%,https://en.prothomalo.com/amp/story/business/local/qgylemzmn1
+bud_spend,FY27 budget,Total spending,2027-06-30,9.38,Tk trn,https://thefinancialexpress.com.bd/bangladesh/js-passes-tk-938-trillion-budget-for-fy27
+bud_rev,FY27 budget,Revenue target,2027-06-30,6.95,Tk trn,https://thefinancialexpress.com.bd/bangladesh/js-passes-tk-938-trillion-budget-for-fy27
+bud_nbr,FY27 budget,Of which NBR,2027-06-30,6.04,Tk trn,https://thefinancialexpress.com.bd/bangladesh/js-passes-tk-938-trillion-budget-for-fy27
+bud_def,FY27 budget,Deficit,2027-06-30,2.43,Tk trn,https://thefinancialexpress.com.bd/bangladesh/js-passes-tk-938-trillion-budget-for-fy27
+bud_def_gdp,Budget deficit,"Deficit, share of GDP",2027-06-30,3.6,%,https://thefinancialexpress.com.bd/bangladesh/js-passes-tk-938-trillion-budget-for-fy27
+dse_2025_12,DSEX,DSEX index close,2025-12-26,4883,points,https://today.thefinancialexpress.com.bd/print/stocks-gain-amid-major-political-developments-1766767906
+dse_2026_02,DSEX,DSEX index close,2026-02-10,5399,points,https://bdnews24.com/business/f8a69f4da16f
+dse_2026_06,DSEX,DSEX index close,2026-06-30,5763,points,https://thefinancialexpress.com.bd/bangladesh/dhaka-stocks-drive-index-up-in-h1-on-high-hopes-of-reforms-economic-revival
+dse_2026_11,DSEX,DSEX index close,2026-11-19,5505.64,points,https://www.bssnews.net/special-stories/448104
+dse_2026_12,DSEX,DSEX index close,2026-12-03,5571,points,https://www.bssnews.net/business/453034
+dse_peak,DSEX peak,2026 high,,5866,points,https://unb.com.bd/category/Business/dse-benchmark-index-climbs-to-years-peak/190553
+dse_h1,DSEX H1 return,Jan–Jun 2026 return,2026-06-30,18.45,%,https://www.tbsnews.net/node/1477016

@@ -1,0 +1,520 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bd-wrap{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.bd-hero{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-xl);position:relative;overflow:hidden}
+.bd-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--cds-chart-muted);opacity:.18;pointer-events:none}
+.bd-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:calc(var(--cds-font-size-title) * 1.25);line-height:1.15;margin:var(--cds-gap-xs) 0 0;max-width:22em}
+.bd-lead{margin:var(--cds-gap-md) 0 0;max-width:58em;line-height:1.5}
+.bd-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0;line-height:1.45}
+.bd-kicker{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.08em;margin:0}
+.bd-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--color-border-line);scrollbar-width:none;position:sticky;top:0;z-index:3;background:var(--color-bg)}
+.bd-tab{appearance:none;border:0;background:none;color:var(--color-fg-muted);font:inherit;font-size:var(--cds-font-size-body);padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.bd-tab:hover{color:var(--color-fg)}
+.bd-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.bd-tab:focus-visible,.bd-btn:focus-visible,.bd-leg:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px;border-radius:4px}
+.bd-section{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.bd-section[hidden]{display:none}
+.bd-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;line-height:1.3;max-width:40em}
+.bd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.bd-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.bd-kpi{transition:transform .2s}
+@media (prefers-reduced-motion:no-preference){.bd-kpi:hover{transform:translateY(-2px)}}
+.bd-kpi-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.bd-kpi-value{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0;display:block;min-height:1.2em}
+.bd-kpi-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.bd-good{color:var(--color-ok)} .bd-bad{color:var(--color-bad)} .bd-warn{color:var(--color-warn)}
+.bd-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.bd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--cds-gap-sm);flex-wrap:wrap}
+.bd-chart-title{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.bd-chart{position:relative;min-height:250px;margin-top:var(--cds-gap-sm)}
+.bd-chart svg{display:block;width:100%;overflow:visible}
+.bd-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.bd-chart .tick line{stroke:var(--cds-chart-grid)} .bd-chart .domain{stroke:var(--cds-chart-axis)}
+.bd-chart text.bd-era{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.bd-card{transition:box-shadow .2s}.bd-card:hover{box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.bd-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.bd-tip .t{color:var(--cds-text-secondary)}
+.bd-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin:var(--cds-gap-sm) 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bd-leg{appearance:none;border:0;background:none;font:inherit;color:inherit;padding:2px 4px;cursor:pointer}
+.bd-leg[aria-pressed="true"]{text-decoration:underline;color:var(--color-fg)}
+.bd-sw{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;background:var(--color-fg-muted)}
+.bd-sw.dash{background:none;border-top:2px dashed var(--cds-chart-reference);height:0}
+.bd-sw.era{height:10px;width:12px;background:var(--cds-chart-muted);opacity:.35}
+.bd-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:999px;overflow:hidden}
+.bd-btn{appearance:none;border:0;background:none;font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding:4px 12px;cursor:pointer}
+.bd-btn[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+.bd-toolbar{display:flex;align-items:center;gap:var(--cds-gap-sm);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bd-list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;line-height:1.45}
+.bd-findings{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:var(--cds-gap-md);max-width:62em;line-height:1.5}
+.bd-table-wrap{overflow-x:auto}
+.bd-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.bd-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);border-bottom:1px solid var(--color-border-line);padding:6px 8px}
+.bd-table td{padding:8px;border-bottom:1px solid var(--color-border-line)}
+.bd-err{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.bd-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.bd-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-md)}
+@media print{.bd-tabs,.bd-toolbar .bd-seg{display:none}.bd-section{break-before:page}}
+</style>
+
+<div class="bd-wrap" data-read lang="en">
+  <header class="bd-hero" id="top">
+    <p class="bd-kicker">Bangladesh economy · 2026 review and FY27 outlook</p>
+    <h1 class="bd-title">Bangladesh 2026: strong money from abroad, weak growth at home</h1>
+    <p class="bd-lead">Remittances hit a record <b data-draw="v" data-key="rem_fy26" data-ms="ind" data-mw="key=rem_fy26">—</b> in FY26 and inflation fell to <b data-draw="v" data-key="infl_2026_11" data-ms="ind" data-mw="key=infl_2026_11">—</b> in November. But <b data-draw="v" data-key="npl_2026_09" data-ms="ind" data-mw="key=npl_2026_09">—</b> of bank loans are non-performing, private credit growth is at a record low of <b data-draw="v" data-key="pc_2026_09" data-ms="ind" data-mw="key=pc_2026_09">—</b>, and most forecasters expect FY27 growth of only about <b data-draw="v" data-key="fc_gdp_fy27_adb_dec" data-ds="fc" data-ms="fc" data-mw="key=fc_gdp_fy27_adb_dec">—</b>.</p>
+    <p class="bd-note">Fiscal year (FY) runs July–June: FY26 is Jul 2025–Jun 2026. Shading on time charts splits the interim government period from the BNP government, which took office on 17 Feb 2026.</p>
+  </header>
+
+  <div class="bd-tabs" role="tablist" aria-label="Dashboard sections">
+    <button class="bd-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="bd-tab" role="tab" data-tab="prices" aria-selected="false">Prices and rates</button>
+    <button class="bd-tab" role="tab" data-tab="external" aria-selected="false">External sector</button>
+    <button class="bd-tab" role="tab" data-tab="banks" aria-selected="false">Banks and markets</button>
+    <button class="bd-tab" role="tab" data-tab="budget" aria-selected="false">Budget</button>
+    <button class="bd-tab" role="tab" data-tab="outlook" aria-selected="false">FY27 outlook</button>
+    <button class="bd-tab" role="tab" data-tab="findings" aria-selected="false">Findings and outlook</button>
+  </div>
+
+  <div class="bd-toolbar" id="era-toolbar">
+    <span>Election periods on charts</span>
+    <span class="bd-seg" role="group" aria-label="Election period shading">
+      <button class="bd-btn" data-era="on" aria-pressed="true">Show</button><button class="bd-btn" data-era="off" aria-pressed="false">Hide</button>
+    </span>
+    <span><i class="bd-sw era"></i>Interim government (to 16 Feb 2026)</span>
+  </div>
+
+  <section class="bd-section" id="overview" role="tabpanel">
+    <h2 class="bd-h2">Growth stayed near 4% for a third weak year, while money from abroad hit records</h2>
+    <div class="bd-kpis">
+      <div class="bd-card bd-kpi" id="kpi-gdp" data-embeddable><p class="bd-kpi-label">GDP growth, FY26 (BBS provisional)</p><span class="bd-kpi-value" data-draw="v" data-key="gdp_fy26_bbs" data-ms="ind" data-mw="key=gdp_fy26_bbs">—</span><p class="bd-kpi-sub">World Bank estimate: <span data-draw="v" data-key="gdp_fy26_wb" data-ms="ind" data-mw="key=gdp_fy26_wb">—</span></p></div>
+      <div class="bd-card bd-kpi" id="kpi-infl" data-embeddable><p class="bd-kpi-label">Inflation, Nov 2026</p><span class="bd-kpi-value" data-draw="v" data-key="infl_2026_11" data-ms="ind" data-mw="key=infl_2026_11">—</span><p class="bd-kpi-sub bd-good">Down from <span data-draw="v" data-key="infl_2025_11" data-ms="ind" data-mw="key=infl_2025_11">—</span> a year earlier</p></div>
+      <div class="bd-card bd-kpi" id="kpi-rem" data-embeddable><p class="bd-kpi-label">Remittances, FY26</p><span class="bd-kpi-value" data-draw="v" data-key="rem_fy26" data-ms="ind" data-mw="key=rem_fy26">—</span><p class="bd-kpi-sub bd-good">Up <span data-draw="v" data-key="rem_growth_fy26" data-ms="ind" data-mw="key=rem_growth_fy26">—</span> on FY25</p></div>
+      <div class="bd-card bd-kpi" id="kpi-npl" data-embeddable><p class="bd-kpi-label">Non-performing loans, Sep 2026</p><span class="bd-kpi-value" data-draw="v" data-key="npl_2026_09" data-ms="ind" data-mw="key=npl_2026_09">—</span><p class="bd-kpi-sub bd-bad">Share of all bank loans</p></div>
+    </div>
+    <div class="bd-charts">
+      <div class="bd-card" id="chart-gdp-hist" data-embeddable>
+        <p class="bd-chart-title">Real GDP growth by fiscal year (%)</p>
+        <div class="bd-chart" data-draw="bars" data-keys="gdp_fy23,gdp_fy24,gdp_fy25,gdp_fy26_bbs" data-names="FY23,FY24,FY25,FY26 (BBS)" data-dir="v" data-source="ind" role="img" aria-label="Bar chart of GDP growth falling from 5.8% in FY23 to about 4% in FY26"></div>
+        <p class="bd-note">FY23–FY25: IMF Article IV. FY26: BBS provisional. ADB puts FY26 at <span data-draw="v" data-key="gdp_fy26_adb" data-ms="ind" data-mw="key=gdp_fy26_adb">—</span> and the World Bank at <span data-draw="v" data-key="gdp_fy26_wb" data-ms="ind" data-mw="key=gdp_fy26_wb">—</span>.</p>
+      </div>
+      <div class="bd-card" id="chart-res-ov" data-embeddable>
+        <p class="bd-chart-title">Gross foreign exchange reserves ($ bn)</p>
+        <div class="bd-chart" data-draw="line" data-series="Gross reserves" data-source="ind" role="img" aria-label="Line chart of gross reserves from December 2025 to December 2026"></div>
+        <p class="bd-note">The peak was $36.31 bn in late June 2026, before import bills rose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section" id="prices" role="tabpanel" hidden>
+    <h2 class="bd-h2">Inflation fell below 8% for the first time in 52 months, and the central bank started cutting</h2>
+    <div class="bd-kpis">
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Inflation, Nov 2026</p><span class="bd-kpi-value" data-draw="v" data-key="infl_2026_11" data-ms="ind" data-mw="key=infl_2026_11">—</span><p class="bd-kpi-sub">Point to point</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">12-month average inflation</p><span class="bd-kpi-value" data-draw="v" data-key="infl_avg12" data-ms="ind" data-mw="key=infl_avg12">—</span><p class="bd-kpi-sub">Dec 2025–Nov 2026</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Wage growth, Nov 2026</p><span class="bd-kpi-value" data-draw="v" data-key="wage_2026_11" data-ms="ind" data-mw="key=wage_2026_11">—</span><p class="bd-kpi-sub bd-bad">Still behind inflation</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Policy (repo) rate</p><span class="bd-kpi-value" data-draw="v" data-key="rate_2026_12" data-ms="ind" data-mw="key=rate_2026_12">—</span><p class="bd-kpi-sub">Cut from <span data-draw="v" data-key="rate_2026_06" data-ms="ind" data-mw="key=rate_2026_06">—</span> on 2 Aug 2026</p></div>
+    </div>
+    <div class="bd-charts">
+      <div class="bd-card" id="chart-infl" data-embeddable>
+        <p class="bd-chart-title">Headline inflation vs Bangladesh Bank's FY27 target (%)</p>
+        <div class="bd-chart" data-draw="line" data-series="Inflation" data-ref="infl_target" data-source="ind" role="img" aria-label="Line chart of monthly inflation from November 2025 to November 2026, with the 7.5% target"></div>
+        <div class="bd-legend"><span><i class="bd-sw" data-sw="0"></i>Inflation</span><span><i class="bd-sw dash" style="border-top-color:var(--color-bad)"></i>FY27 target, 7.5%</span></div>
+        <p class="bd-note">Only months with a published reading are plotted.</p>
+      </div>
+      <div class="bd-card" id="chart-rate" data-embeddable>
+        <p class="bd-chart-title">Policy (repo) rate (%)</p>
+        <div class="bd-chart" data-draw="line" data-series="Policy rate" data-step="1" data-source="ind" role="img" aria-label="Step chart of the policy rate, 10% until August 2026 then 9.5%"></div>
+        <p class="bd-note">Bangladesh Bank signalled a second cut in mid-December 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section" id="external" role="tabpanel" hidden>
+    <h2 class="bd-h2">Record remittances held reserves near $34 bn while exports stood still</h2>
+    <div class="bd-kpis">
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Remittances, FY26</p><span class="bd-kpi-value" data-draw="v" data-key="rem_fy26" data-ms="ind" data-mw="key=rem_fy26">—</span><p class="bd-kpi-sub">Record month: <span data-draw="v" data-key="rem_2026_03" data-ms="ind" data-mw="key=rem_2026_03">—</span> (Mar 2026)</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Merchandise exports, FY26</p><span class="bd-kpi-value" data-draw="v" data-key="exp_fy26" data-ms="ind" data-mw="key=exp_fy26">—</span><p class="bd-kpi-sub bd-bad"><span data-draw="v" data-key="exp_growth_fy26" data-ms="ind" data-mw="key=exp_growth_fy26">—</span> vs FY25</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Exports, Q1 FY27 (Jul–Sep 2026)</p><span class="bd-kpi-value" data-draw="v" data-key="expq1_fy27" data-ms="ind" data-mw="key=expq1_fy27">—</span><p class="bd-kpi-sub bd-good">+<span data-draw="v" data-key="expq1_growth" data-ms="ind" data-mw="key=expq1_growth">—</span> vs Q1 FY26</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Gross FX reserves, 14 Dec 2026</p><span class="bd-kpi-value" data-draw="v" data-key="resg_2026_12" data-ms="ind" data-mw="key=resg_2026_12">—</span><p class="bd-kpi-sub"><span data-draw="v" data-key="resb_2026_12" data-ms="ind" data-mw="key=resb_2026_12">—</span> under IMF BPM6</p></div>
+    </div>
+    <div class="bd-charts">
+      <div class="bd-card" id="chart-res" data-embeddable>
+        <p class="bd-chart-title">Foreign exchange reserves ($ bn)</p>
+        <div class="bd-chart" data-draw="line" data-series="Gross reserves|Reserves (BPM6)" data-source="ind" role="img" aria-label="Line chart of gross and BPM6 reserves from December 2025 to December 2026"></div>
+        <div class="bd-legend"><button class="bd-leg" data-leg="chart-res" data-i="0" aria-pressed="false"><i class="bd-sw" data-sw="0"></i>Gross</button><button class="bd-leg" data-leg="chart-res" data-i="1" aria-pressed="false"><i class="bd-sw" data-sw="1"></i>IMF BPM6 method</button></div>
+      </div>
+      <div class="bd-card" id="chart-flows" data-embeddable>
+        <p class="bd-chart-title">Remittances and exports, FY25 vs FY26 ($ bn)</p>
+        <div class="bd-chart" data-draw="bars" data-keys="rem_fy25,rem_fy26,exp_fy25,exp_fy26" data-names="Remittances FY25,Remittances FY26,Exports FY25,Exports FY26" data-dir="h" data-source="ind" role="img" aria-label="Bar chart comparing remittances and exports in FY25 and FY26"></div>
+        <p class="bd-note">Garments (RMG) earned <span data-draw="v" data-key="rmg_fy26" data-ms="ind" data-mw="key=rmg_fy26">—</span> of FY26 exports.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section" id="banks" role="tabpanel" hidden>
+    <h2 class="bd-h2">One in three bank loans is bad and lending has stalled, but stocks rallied</h2>
+    <div class="bd-kpis">
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">NPL ratio, Sep 2026</p><span class="bd-kpi-value" data-draw="v" data-key="npl_2026_09" data-ms="ind" data-mw="key=npl_2026_09">—</span><p class="bd-kpi-sub bd-bad">Up from <span data-draw="v" data-key="npl_2026_06" data-ms="ind" data-mw="key=npl_2026_06">—</span> in June</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Non-performing loans, Sep 2026</p><span class="bd-kpi-value" data-draw="v" data-key="npl_amt_2026_09" data-ms="ind" data-mw="key=npl_amt_2026_09">—</span><p class="bd-kpi-sub">Outstanding bad loans</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Private credit growth, Sep 2026</p><span class="bd-kpi-value" data-draw="v" data-key="pc_2026_09" data-ms="ind" data-mw="key=pc_2026_09">—</span><p class="bd-kpi-sub bd-bad">Target <span data-draw="v" data-key="pc_target" data-ms="ind" data-mw="key=pc_target">—</span> by Dec 2026</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">DSEX index, 3 Dec 2026</p><span class="bd-kpi-value" data-draw="v" data-key="dse_2026_12" data-ms="ind" data-mw="key=dse_2026_12">—</span><p class="bd-kpi-sub bd-good">From <span data-draw="v" data-key="dse_2025_12" data-ms="ind" data-mw="key=dse_2025_12">—</span> at end-2025; 2026 high <span data-draw="v" data-key="dse_peak" data-ms="ind" data-mw="key=dse_peak">—</span></p></div>
+    </div>
+    <div class="bd-charts">
+      <div class="bd-card" id="chart-credit" data-embeddable>
+        <p class="bd-chart-title">Private sector credit growth vs target (%)</p>
+        <div class="bd-chart" data-draw="line" data-series="Private credit growth" data-ref="pc_target" data-source="ind" role="img" aria-label="Line chart of private credit growth falling from 6.58% in November 2025 to 4.17% in September 2026"></div>
+        <div class="bd-legend"><span><i class="bd-sw" data-sw="0"></i>Credit growth, year on year</span><span><i class="bd-sw dash" style="border-top-color:var(--color-bad)"></i>Dec 2026 target, 6.8%</span></div>
+      </div>
+      <div class="bd-card" id="chart-npl" data-embeddable>
+        <p class="bd-chart-title">Non-performing loans, share of all loans (%)</p>
+        <div class="bd-chart" data-draw="line" data-series="NPL ratio" data-source="ind" role="img" aria-label="Line chart of the NPL ratio from March 2025 to September 2026"></div>
+        <p class="bd-note">Asset quality reviews since 2024 have exposed bad loans that were hidden before.</p>
+      </div>
+      <div class="bd-card" id="chart-dsex" data-embeddable>
+        <p class="bd-chart-title">DSEX index (points)</p>
+        <div class="bd-chart" data-draw="line" data-series="DSEX" data-source="ind" role="img" aria-label="Line chart of the DSEX index from December 2025 to December 2026"></div>
+        <p class="bd-note">H1 2026 return: <span data-draw="v" data-key="dse_h1" data-ms="ind" data-mw="key=dse_h1">—</span>. In November, MSCI added six Bangladeshi stocks to its Frontier Index, including Prime Bank.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section" id="budget" role="tabpanel" hidden>
+    <h2 class="bd-h2">The record FY27 budget needs revenue to jump to 10.2% of GDP from about 8%</h2>
+    <div class="bd-charts">
+      <div class="bd-card" id="chart-budget" data-embeddable>
+        <p class="bd-chart-title">FY27 budget (Tk trillion)</p>
+        <div class="bd-chart" data-draw="bars" data-keys="bud_spend,bud_rev,bud_nbr,bud_def" data-hi="bud_def" data-dir="h" data-source="ind" role="img" aria-label="Bar chart of FY27 budget spending, revenue, NBR target and deficit"></div>
+        <p class="bd-note">Deficit: <span data-draw="v" data-key="bud_def_gdp" data-ms="ind" data-mw="key=bud_def_gdp">—</span> of GDP. In FY26 the NBR fell more than Tk 1 trn short of its target. S&amp;P expects the deficit to rise to <span data-draw="v" data-key="fc_def_3yr_sp" data-ds="fc" data-ms="fc" data-mw="key=fc_def_3yr_sp">—</span> of GDP over the next three years.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section" id="outlook" role="tabpanel" hidden>
+    <h2 class="bd-h2">FY27 outlook: forecasters see slow growth and inflation still above 8%, well short of official targets</h2>
+    <div class="bd-kpis">
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">FY27 growth, international forecasts</p><span class="bd-kpi-value"><span data-draw="c" data-calc="fc_range" data-m="gdp" data-f="lo" data-source="fc_range" data-field="lo" data-where="metric=gdp">—</span>–<span data-draw="c" data-calc="fc_range" data-m="gdp" data-f="hi" data-source="fc_range" data-field="hi" data-where="metric=gdp">—</span></span><p class="bd-kpi-sub">IMF, World Bank, ADB, Fitch, Moody's</p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Government growth target, FY27</p><span class="bd-kpi-value" data-draw="v" data-ds="fc" data-key="fc_gdp_fy27_budget" data-ms="fc" data-mw="key=fc_gdp_fy27_budget">—</span><p class="bd-kpi-sub bd-warn">Bangladesh Bank projects <span data-draw="v" data-ds="fc" data-key="fc_gdp_fy27_bb" data-ms="fc" data-mw="key=fc_gdp_fy27_bb">—</span></p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">FY27 inflation, international forecasts</p><span class="bd-kpi-value"><span data-draw="c" data-calc="fc_range" data-m="cpi" data-f="lo" data-source="fc_range" data-field="lo" data-where="metric=cpi">—</span>–<span data-draw="c" data-calc="fc_range" data-m="cpi" data-f="hi" data-source="fc_range" data-field="hi" data-where="metric=cpi">—</span></span><p class="bd-kpi-sub bd-bad">Target: <span data-draw="v" data-ds="fc" data-key="fc_cpi_fy27_bb_target" data-ms="fc" data-mw="key=fc_cpi_fy27_bb_target">—</span></p></div>
+      <div class="bd-card bd-kpi"><p class="bd-kpi-label">Current account, FY27 (IMF)</p><span class="bd-kpi-value" data-draw="v" data-ds="fc" data-key="fc_ca_fy27_imf" data-ms="fc" data-mw="key=fc_ca_fy27_imf">—</span><p class="bd-kpi-sub">ADB: <span data-draw="v" data-ds="fc" data-key="fc_ca_fy27_adb" data-ms="fc" data-mw="key=fc_ca_fy27_adb">—</span></p></div>
+    </div>
+    <div class="bd-charts">
+      <div class="bd-card" id="chart-forecast" data-embeddable>
+        <div class="bd-head">
+          <p class="bd-chart-title">FY27 forecasts by institution (%)</p>
+          <span class="bd-seg" role="group" aria-label="Forecast indicator"><button class="bd-btn" data-fc="Forecast GDP growth" aria-pressed="true">GDP growth</button><button class="bd-btn" data-fc="Forecast inflation" aria-pressed="false">Inflation</button></span>
+        </div>
+        <div class="bd-chart" data-draw="fcbars" data-source="fc" role="img" aria-label="Horizontal bar chart of FY27 forecasts by institution, with official figures highlighted"></div>
+        <div class="bd-legend"><span><i class="bd-sw" data-sw="0"></i>Independent forecasts</span><span><i class="bd-sw" data-sw="1"></i>Official target or projection</span></div><p class="bd-note">BIDS-GED is a local research model.</p>
+      </div>
+      <div class="bd-card" id="ratings" data-embeddable>
+        <p class="bd-chart-title">Sovereign credit ratings now</p>
+        <div class="bd-table-wrap">
+          <table class="bd-table" data-source="ratings" data-row-key="agency">
+            <thead><tr><th data-field="agency">Agency</th><th data-field="rating">Rating</th><th data-field="outlook">Outlook</th><th data-field="action_date">Last action</th></tr></thead>
+            <tbody data-draw="ratings"></tbody>
+          </table>
+        </div>
+        <p class="bd-note">All three rate Bangladesh below investment grade. The UN deferred LDC graduation from Nov 2026 to Nov 2029. Talks on a new three-year IMF programme, reported at about $4–4.5 bn, start on 18 Jan 2027.</p>
+      </div>
+    </div>
+    <div class="bd-cols">
+      <div class="bd-card" id="risks">
+        <p class="bd-chart-title">Main risks for FY27</p>
+        <ul class="bd-list">
+          <li><b>Banking stress:</b> NPLs of about a third, and negative capital adequacy across the sector (World Bank).</li>
+          <li><b>Energy shortages:</b> gas and power shortfalls hold back industry (World Bank, ADB).</li>
+          <li><b>Middle East war:</b> higher oil prices, and remittance risk, since nearly half come from the Gulf (Fitch).</li>
+          <li><b>Sticky inflation:</b> oil, administered energy prices and a weaker taka (ADB).</li>
+          <li><b>Fiscal squeeze:</b> interest takes about 30% of revenue (S&amp;P).</li>
+        </ul>
+      </div>
+      <div class="bd-card" id="upside">
+        <p class="bd-chart-title">What could go better</p>
+        <ul class="bd-list">
+          <li><b>Remittances and reserves</b> rebuilt to about $33 bn, which led Moody's to raise its outlook to stable.</li>
+          <li><b>Less political uncertainty</b> after the election could lift consumption and investment (ADB).</li>
+          <li><b>A stable taka, the first rate cut in six years</b>, and the new Bank Resolution and Deposit Protection Acts (World Bank).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-section" id="findings" role="tabpanel" hidden>
+    <h2 class="bd-h2">What the numbers mean</h2>
+    <ol class="bd-findings">
+      <li><b>The external crisis is over.</b> Record remittances of <span data-draw="v" data-key="rem_fy26" data-ms="ind" data-mw="key=rem_fy26">—</span> kept gross reserves at <span data-draw="v" data-key="resg_2026_12" data-ms="ind" data-mw="key=resg_2026_12">—</span> and the taka calm.</li>
+      <li><b>The domestic economy has not recovered yet.</b> Private credit growth of <span data-draw="v" data-key="pc_2026_09" data-ms="ind" data-mw="key=pc_2026_09">—</span> is the lowest on record, which points to very little new investment.</li>
+      <li><b>Banks are the main risk.</b> Non-performing loans reached <span data-draw="v" data-key="npl_amt_2026_09" data-ms="ind" data-mw="key=npl_amt_2026_09">—</span>, or <span data-draw="v" data-key="npl_2026_09" data-ms="ind" data-mw="key=npl_2026_09">—</span> of loans. Until balance sheets are cleaned up, banks have little room to lend.</li>
+      <li><b>Inflation is easing but not beaten.</b> At <span data-draw="v" data-key="infl_2026_11" data-ms="ind" data-mw="key=infl_2026_11">—</span> it is still above the <span data-draw="v" data-key="infl_target" data-ms="ind" data-mw="key=infl_target">—</span> target, and wages are rising more slowly, at <span data-draw="v" data-key="wage_2026_11" data-ms="ind" data-mw="key=wage_2026_11">—</span>.</li>
+      <li><b>FY27 will likely be another slow year.</b> International forecasts range from <span data-draw="c" data-calc="fc_range" data-m="gdp" data-f="lo" data-source="fc_range" data-field="lo" data-where="metric=gdp">—</span> to <span data-draw="c" data-calc="fc_range" data-m="gdp" data-f="hi" data-source="fc_range" data-field="hi" data-where="metric=gdp">—</span> growth, against a government target of <span data-draw="v" data-ds="fc" data-key="fc_gdp_fy27_budget" data-ms="fc" data-mw="key=fc_gdp_fy27_budget">—</span>. A recovery depends on cleaning up the banks and reviving private investment.</li>
+    </ol>
+
+    <h2 class="bd-h2" id="recommendations">How Bangladesh could strengthen its economy</h2>
+    <p class="bd-note">These steps are drawn from the reform priorities that the IMF, World Bank and ADB set out in their 2026 reports.</p>
+    <div class="bd-cols">
+      <div class="bd-card"><p class="bd-chart-title">1. Clean up the banks</p><p class="bd-note">Finish asset quality reviews, recapitalise or resolve weak banks under the new Bank Resolution Act, and stop repeated loan rescheduling. Banks then have room to lend again.</p></div>
+      <div class="bd-card"><p class="bd-chart-title">2. Collect more revenue</p><p class="bd-note">Widen the tax net, cut exemptions and modernise the NBR, so that revenue reaches the 10.2%-of-GDP goal without heavy government borrowing from banks.</p></div>
+      <div class="bd-card"><p class="bd-chart-title">3. Fix energy supply</p><p class="bd-note">Secure gas and LNG, and clear payment arrears to power producers. Factories can't expand while supply is unreliable.</p></div>
+      <div class="bd-card"><p class="bd-chart-title">4. Keep inflation coming down</p><p class="bd-note">Cut rates gradually and only as inflation falls, and keep the exchange rate flexible so that it absorbs shocks.</p></div>
+      <div class="bd-card"><p class="bd-chart-title">5. Make investing easier</p><p class="bd-note">Simplify permits, customs and contract enforcement to bring back private and foreign investment and create jobs.</p></div>
+      <div class="bd-card"><p class="bd-chart-title">6. Diversify exports</p><p class="bd-note">Build on garments while growing leather, light engineering, pharmaceuticals and IT services, and use the extra three years before LDC graduation to prepare for losing trade preferences.</p></div>
+    </div>
+    <div class="bd-card bd-hero" id="positive">
+      <p class="bd-kicker">The positive outlook</p>
+      <h2 class="bd-h2">The foundations for a recovery are in place</h2>
+      <ul class="bd-list">
+        <li><b>The dollar crisis is behind it.</b> Remittances of <span data-draw="v" data-key="rem_fy26" data-ms="ind" data-mw="key=rem_fy26">—</span> rebuilt reserves to <span data-draw="v" data-key="resg_2026_12" data-ms="ind" data-mw="key=resg_2026_12">—</span>, and Moody's raised its outlook to stable.</li>
+        <li><b>Prices are turning.</b> Inflation is at <span data-draw="v" data-key="infl_2026_11" data-ms="ind" data-mw="key=infl_2026_11">—</span>, the lowest in more than four years, and the central bank has begun cutting rates.</li>
+        <li><b>Exports are recovering.</b> They grew <span data-draw="v" data-key="expq1_growth" data-ms="ind" data-mw="key=expq1_growth">—</span> in Jul–Sep 2026, and MSCI added six Bangladeshi stocks to its Frontier Index.</li>
+        <li><b>Time to prepare.</b> LDC graduation was deferred to 2029, and a new IMF programme can anchor reforms.</li>
+        <li><b>Growth is expected to pick up.</b> The World Bank sees growth rising to <span data-draw="v" data-ds="fc" data-key="fc_gdp_fy28_wb" data-ms="fc" data-mw="key=fc_gdp_fy28_wb">—</span> in FY28. With bank reform and better energy supply, Bangladesh's young workforce and record remittances can take it well beyond that.</li>
+      </ul>
+    </div>
+    <details class="bd-note"><summary>Sources and method</summary>
+      <p>Figures come from Bangladesh Bank, BBS, EPB, the Finance Division, the IMF, the World Bank, ADB, Fitch, Moody's and S&amp;P, as reported by BSS, The Daily Star, Dhaka Tribune, The Financial Express, TBS, UNB, bdnews24 and Prothom Alo between Dec 2025 and Dec 2026. Every row's source link is in Sources beside the page. The forecast range covers the IMF, World Bank, ADB, Fitch and Moody's. Only months with a published reading are plotted, and lines run point to point between them. Public data only: no bank or employer data is used.</p>
+    </details>
+  </section>
+
+  <p class="bd-foot">Built by Razwan Abdullah with public data, as of 19 Dec 2026.</p>
+</div>
+
+<script>
+window.BD = (function(){
+  function byKey(k,src){const d=dash.data(src||'ind');if(d.status!=='ok')return null;return d.data.find(r=>r.key===k)||null;}
+  function fmtv(v,u){
+    if(u==='%')return d3.format('.2~f')(v)+'%';
+    if(u==='% of GDP')return d3.format('.1f')(v)+'% of GDP';
+    if(u==='$ bn')return '$'+d3.format('.2f')(v)+' bn';
+    if(u==='Tk trn')return 'Tk '+d3.format('.2f')(v)+' trn';
+    if(u==='points')return d3.format(',.0f')(v);
+    return String(v);
+  }
+  function fmt(r){return r?fmtv(+r.value,r.unit):'—';}
+  function tip(box){let t=box.querySelector('.bd-tip');if(!t){t=document.createElement('div');t.className='bd-tip';t.hidden=true;box.appendChild(t);}return t;}
+  function showTip(box,t,x,y,title,val){t.replaceChildren();const a=document.createElement('div');a.className='t';a.textContent=title;const b=document.createElement('div');b.textContent=val;t.append(a,b);t.hidden=false;const bw=box.clientWidth,tw=t.offsetWidth;t.style.left=Math.max(0,Math.min(bw-tw,x-tw/2))+'px';t.style.top=Math.max(0,y-t.offsetHeight-10)+'px';}
+  function fail(el,d){
+    if(d.status==='loading')return true;
+    el.classList.remove('dash-skeleton');
+    if(d.status!=='ok'){el.replaceChildren();const p=document.createElement('p');p.className='bd-err';p.textContent=d.status==='error'?'This chart could not load.':'—';el.appendChild(p);return true;}
+    return false;
+  }
+  const motion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const drawn=new Set();
+  function animate(el){if(!motion||drawn.has(el))return false;drawn.add(el);return true;}
+  return {byKey,fmt,fmtv,tip,showTip,fail,animate,state:{era:true,fc:'Forecast GDP growth',hi:{}}};
+})();
+
+const INTL=['fc_gdp_fy27_imf_weo','fc_gdp_fy27_wb','fc_gdp_fy27_adb_dec','fc_gdp_fy27_fitch','fc_gdp_fy27_moodys','fc_cpi_fy27_imf_weo','fc_cpi_fy27_wb','fc_cpi_fy27_adb_dec','fc_cpi_fy27_fitch','fc_cpi_fy27_moodys'];
+dash.calc('fc_range',{inputs:['fc'],title:'FY27 forecast range',description:'Lowest and highest FY27 forecast from the IMF, World Bank, ADB, Fitch and Moody\'s.',fn:(forecasts)=>{
+  const pick=(series)=>forecasts.filter(r=>r.series===series&&INTL.includes(r.key)).map(r=>+r.value);
+  const g=pick('Forecast GDP growth'),c=pick('Forecast inflation');
+  return [{metric:'gdp',lo:Math.min(...g),hi:Math.max(...g)},{metric:'cpi',lo:Math.min(...c),hi:Math.max(...c)}];
+}});
+
+document.querySelectorAll('[data-sw]').forEach(s=>{const i=+s.getAttribute('data-sw');s.style.background=dash.colors[i]||dash.colors[0];});
+document.querySelectorAll('[data-draw]').forEach(e=>e.classList.add('dash-skeleton'));
+
+// Tabs
+(function(){
+  const tabs=[...document.querySelectorAll('.bd-tab')];
+  function open(id,push){
+    let found=false;
+    tabs.forEach(t=>{const on=t.getAttribute('data-tab')===id;if(on)found=true;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+    if(!found)return;
+    document.querySelectorAll('.bd-section[role="tabpanel"]').forEach(s=>{s.hidden=s.id!==id;});
+    if(push)dash.setLink(id);
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>open(t.getAttribute('data-tab'),true));
+    t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();open(n.getAttribute('data-tab'),true);});
+  });
+  const h=(location.hash||'').slice(1); if(h)open(h,false);
+  let printed=null;
+  window.addEventListener('beforeprint',()=>{if(printed)return;printed=[...document.querySelectorAll('.bd-section[hidden]')];printed.forEach(s=>{s.hidden=false;});});
+  window.addEventListener('afterprint',()=>{if(!printed)return;printed.forEach(s=>{s.hidden=true;});printed=null;});
+})();
+
+// Election shading toggle
+document.querySelectorAll('[data-era]').forEach(b=>b.addEventListener('click',()=>{
+  BD.state.era=b.getAttribute('data-era')==='on';
+  document.querySelectorAll('[data-era]').forEach(x=>x.setAttribute('aria-pressed',(x.getAttribute('data-era')==='on')===BD.state.era?'true':'false'));
+  dash.draw('line');
+}));
+// Forecast indicator toggle
+document.querySelectorAll('[data-fc]').forEach(b=>b.addEventListener('click',()=>{
+  BD.state.fc=b.getAttribute('data-fc');
+  document.querySelectorAll('[data-fc]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  dash.draw('fcbars');
+}));
+// Legend highlight
+document.querySelectorAll('.bd-leg').forEach(b=>{
+  const id=b.getAttribute('data-leg'),i=+b.getAttribute('data-i');
+  const apply=()=>{const card=document.getElementById(id);if(!card)return;const st=BD.state.hi[id];card.querySelectorAll('[data-line]').forEach(p=>{const n=+p.getAttribute('data-line');const sel=st&&st.size?st.has(n):null;const hov=card.__hov;const on=hov!=null?n===hov:(sel==null||sel);p.style.opacity=on?1:0.2;});};
+  b.addEventListener('click',()=>{const s=BD.state.hi[id]||(BD.state.hi[id]=new Set());s.has(i)?s.delete(i):s.add(i);b.setAttribute('aria-pressed',s.has(i)?'true':'false');apply();});
+  b.addEventListener('mouseenter',()=>{const c=document.getElementById(id);if(c){c.__hov=i;apply();}});
+  b.addEventListener('mouseleave',()=>{const c=document.getElementById(id);if(c){c.__hov=null;apply();}});
+  b.addEventListener('focus',()=>{if(!b.matches(':focus-visible'))return;const c=document.getElementById(id);if(c){c.__hov=i;apply();}});
+  b.addEventListener('blur',()=>{const c=document.getElementById(id);if(c){c.__hov=null;apply();}});
+});
+
+dash.draw('v', el=>{
+  const src=el.getAttribute('data-ds')||'ind'; const d=dash.data(src);
+  if(d.status==='loading'){el.textContent='—';return;}
+  el.classList.remove('dash-skeleton');
+  const r=d.status==='ok'?BD.byKey(el.getAttribute('data-key'),src):null;
+  if(!r){el.textContent='—';return;}
+  const s=document.createElement('span');
+  s.setAttribute('data-source',el.getAttribute('data-ms')||src);s.setAttribute('data-field','value');s.setAttribute('data-where',(el.getAttribute('data-mw')||'').replace(/%/g,'%25'));
+  const v=+r.value,u=r.unit;let pre='',post='';
+  if(u==='$ bn'){s.textContent='$'+d3.format('.2f')(v);post=' bn';}
+  else if(u==='Tk trn'){pre='Tk ';s.textContent=d3.format('.2f')(v);post=' trn';}
+  else if(u==='% of GDP'){s.textContent=d3.format('.1f')(v)+'%';post=' of GDP';}
+  else s.textContent=BD.fmt(r);
+  el.replaceChildren(...[pre&&document.createTextNode(pre),s,post&&document.createTextNode(post)].filter(Boolean));
+});
+dash.draw('c', el=>{
+  const d=dash.data(el.getAttribute('data-calc'));
+  if(d.status==='loading'){el.textContent='—';return;}
+  el.classList.remove('dash-skeleton');
+  const row=d.status==='ok'&&Array.isArray(d.data)?d.data.find(r=>r.metric===el.getAttribute('data-m')):null;
+  el.textContent=row?BD.fmtv(row[el.getAttribute('data-f')],'%'):'—';
+});
+
+const ELECTION=new Date('2026-02-17T00:00:00Z'); // BNP government took office
+const ACCENT=1; // second series colour marks official targets and the latest value
+
+function measure(svg,texts){let w=0;const g=svg.append('g').attr('opacity',0);texts.forEach(t=>{const n=g.append('text').text(t).node();w=Math.max(w,n.getComputedTextLength());});g.remove();return w;}
+function uid(){return 'g'+Math.random().toString(36).slice(2,9);}
+
+dash.draw('line', el=>{
+  const d=dash.data('ind'); if(BD.fail(el,d))return;
+  const names=el.getAttribute('data-series').split('|');
+  const step=el.getAttribute('data-step')==='1';
+  const ref=el.getAttribute('data-ref'); const refRow=ref?BD.byKey(ref):null;
+  const series=names.map(n=>d.data.filter(r=>r.series===n&&r.date).map(r=>({d:new Date(r.date+'T00:00:00Z'),v:+r.value,r})).sort((a,b)=>a.d-b.d)).filter(s=>s.length);
+  const all=series.flat(); if(!all.length){el.replaceChildren();return;}
+  el.replaceChildren();
+  const W=Math.max(280,el.clientWidth||320),H=260;
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
+  let vals=all.map(p=>p.v); if(refRow)vals.push(+refRow.value);
+  const lo=d3.min(vals),hi=d3.max(vals),span=(hi-lo)||Math.abs(hi)||1;
+  const y=d3.scaleLinear().domain([lo-span*0.18,hi+span*0.22]).nice(5);
+  const yt=y.ticks(5); const yf=y.tickFormat(5,hi>=1000?',.0f':'~g');
+  const endLabels=series.map(s=>BD.fmt(s[s.length-1].r));
+  const ml=measure(svg,yt.map(yf))+12, mr=Math.min(W*0.32,measure(svg,endLabels)+14);
+  const m={t:26,r:mr,b:28,l:ml};
+  y.range([H-m.b,m.t]);
+  const ext=d3.extent(all,p=>p.d);
+  const x=d3.scaleUtc().domain(ext).range([m.l,W-m.r]);
+  const months=d3.utcMonth.count(ext[0],ext[1]);
+  const every=Math.max(1,Math.ceil(months/Math.max(2,Math.floor((W-m.l-m.r)/70))));
+  // eras
+  if(BD.state.era&&ELECTION>ext[0]&&ELECTION<ext[1]){
+    const ex=x(ELECTION);
+    svg.append('rect').attr('x',m.l).attr('y',m.t-18).attr('width',ex-m.l).attr('height',H-m.b-m.t+18).style('fill','var(--cds-chart-muted)').style('opacity',0.12).attr('rx',4);
+    svg.append('line').attr('x1',ex).attr('x2',ex).attr('y1',m.t-18).attr('y2',H-m.b).style('stroke','var(--cds-chart-reference)').attr('stroke-dasharray','2,3').attr('stroke-width',1);
+    if(ex-m.l>58)svg.append('text').attr('class','bd-era').attr('x',m.l+6).attr('y',m.t-6).text('Interim');
+    svg.append('text').attr('class','bd-era').attr('x',ex+6).attr('y',m.t-6).text('BNP government');
+  }
+  // grid
+  svg.append('g').selectAll('line').data(yt).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',v=>y(v)).attr('y2',v=>y(v)).style('stroke','var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(yt).join('text').attr('x',m.l-8).attr('y',v=>y(v)).attr('dy','0.32em').attr('text-anchor','end').text(yf);
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(d3.utcMonth.every(every)).tickFormat(d3.utcFormat('%b %y')).tickSize(0).tickPadding(10)).call(g=>g.select('.domain').style('stroke','var(--cds-chart-axis)'));
+  // reference
+  if(refRow){const ry=y(+refRow.value);
+    svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',ry).attr('y2',ry).style('stroke','var(--color-bad)').style('opacity',0.75).attr('stroke-dasharray','5,4').attr('stroke-width',1.4);
+    svg.append('text').attr('x',W-m.r).attr('y',ry+15).attr('text-anchor','end').style('fill','var(--color-bad)').text('Target '+BD.fmt(refRow));}
+  const line=d3.line().x(p=>x(p.d)).y(p=>y(p.v)).curve(step?d3.curveStepAfter:d3.curveLinear);
+  const area=d3.area().x(p=>x(p.d)).y0(H-m.b).y1(p=>y(p.v)).curve(step?d3.curveStepAfter:d3.curveLinear);
+  const anim=BD.animate(el);
+  const ends=[];
+  series.forEach((s,i)=>{
+    const c=dash.colors[i]||dash.colors[0]; const id=uid();
+    const g=svg.append('g').attr('data-line',i);
+    const gr=svg.append('defs').append('linearGradient').attr('id',id).attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',1);
+    gr.append('stop').attr('offset','0%').style('stop-color',c).style('stop-opacity',i===0?0.22:0.12);
+    gr.append('stop').attr('offset','100%').style('stop-color',c).style('stop-opacity',0);
+    const ar=g.append('path').datum(s).attr('d',area).style('fill',`url(#${id})`);
+    const path=g.append('path').datum(s).attr('d',line).attr('fill','none').style('stroke',c).attr('stroke-width',2.6).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+    g.selectAll('circle').data(s).join('circle').attr('cx',p=>x(p.d)).attr('cy',p=>y(p.v)).attr('r',(p,j)=>j===s.length-1?4.5:2.6).style('fill',(p,j)=>j===s.length-1?c:'var(--color-panel)').style('stroke',c).attr('stroke-width',1.8);
+    if(anim){const L=path.node().getTotalLength();path.attr('stroke-dasharray',`${L} ${L}`).attr('stroke-dashoffset',L).transition().duration(1000).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',()=>path.attr('stroke-dasharray',null));ar.style('opacity',0).transition().delay(300).duration(800).style('opacity',1);}
+    const last=s[s.length-1]; ends.push({g,c,y:y(last.v),x:x(last.d),t:BD.fmt(last.r)});
+  });
+  // end labels, nudged apart
+  ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
+  ends.forEach(e=>e.g.append('text').attr('x',e.x+9).attr('y',e.y).attr('dy','0.35em').style('fill',e.c).style('font-weight','600').text(e.t));
+  const card=el.closest('.bd-card'); if(card&&BD.state.hi[card.id]&&BD.state.hi[card.id].size){card.querySelectorAll('[data-line]').forEach(p=>{p.style.opacity=BD.state.hi[card.id].has(+p.getAttribute('data-line'))?1:0.2;});}
+  // hover: crosshair
+  const t=BD.tip(el);
+  const cross=svg.append('line').attr('y1',m.t-18).attr('y2',H-m.b).style('stroke','var(--color-fg-muted)').style('opacity',0.5).style('display','none');
+  const focus=svg.append('circle').attr('r',6).style('fill','none').style('stroke','var(--color-fg)').attr('stroke-width',1.5).style('display','none');
+  svg.append('rect').attr('x',m.l).attr('y',0).attr('width',W-m.l-m.r+8).attr('height',H-m.b).attr('fill','transparent')
+   .on('pointermove',ev=>{const [mx,my]=d3.pointer(ev);let best=null,bd=1e18;all.forEach(p=>{const dd=Math.abs(x(p.d)-mx)+Math.abs(y(p.v)-my)*0.15;if(dd<bd){bd=dd;best=p;}});if(!best)return;
+     cross.style('display',null).attr('x1',x(best.d)).attr('x2',x(best.d));focus.style('display',null).attr('cx',x(best.d)).attr('cy',y(best.v));
+     BD.showTip(el,t,x(best.d),y(best.v),best.r.series+' · '+d3.utcFormat('%d %b %Y')(best.d),BD.fmt(best.r));})
+   .on('pointerleave',()=>{t.hidden=true;focus.style('display','none');cross.style('display','none');});
+});
+
+function hbars(el,data,hiFn){
+  el.replaceChildren();
+  const W=Math.max(280,el.clientWidth||320); const t=BD.tip(el);
+  const rowH=40,m={t:2,r:8,b:2,l:4};
+  const H=m.t+m.b+data.length*rowH;
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
+  const lw=Math.min(measure(svg,data.map(p=>p.n)),W*0.56), vw=measure(svg,data.map(p=>BD.fmt(p.r)))+6;
+  const x0=m.l+lw+12; const x=d3.scaleLinear().domain([0,d3.max(data,p=>p.v)]).range([x0,Math.max(x0+20,W-m.r-vw-8)]);
+  const y=d3.scaleBand().domain(data.map(p=>p.n)).range([m.t,H-m.b]).padding(0.32);
+  const col=p=>hiFn(p)?(dash.colors[ACCENT]||dash.colors[0]):dash.colors[0];
+  const anim=BD.animate(el);
+  svg.append('g').selectAll('rect').data(data).join('rect').attr('x',x0).attr('y',p=>y(p.n)).attr('height',y.bandwidth()).attr('width',W-m.r-x0).attr('rx',y.bandwidth()/2).style('fill','var(--cds-chart-grid)').style('opacity',0.6);
+  const bars=svg.append('g').selectAll('rect').data(data).join('rect').attr('x',x0).attr('y',p=>y(p.n)).attr('height',y.bandwidth()).attr('rx',y.bandwidth()/2).style('fill',col)
+    .attr('width',p=>anim?0:Math.max(y.bandwidth(),x(p.v)-x0))
+    .on('pointermove',(ev,p)=>BD.showTip(el,t,x(p.v),y(p.n),p.r.label||p.n,BD.fmt(p.r))).on('pointerleave',()=>{t.hidden=true;});
+  if(anim)bars.transition().duration(750).delay((p,i)=>i*60).ease(d3.easeCubicOut).attr('width',p=>Math.max(y.bandwidth(),x(p.v)-x0));
+  svg.append('g').selectAll('text').data(data).join('text').attr('x',x0-12).attr('y',p=>y(p.n)+y.bandwidth()/2).attr('dy','0.35em').attr('text-anchor','end').style('fill',p=>hiFn(p)?'var(--color-fg)':null).text(p=>p.n);
+  svg.append('g').selectAll('text').data(data).join('text').attr('x',p=>Math.max(x0+y.bandwidth(),x(p.v))+8).attr('y',p=>y(p.n)+y.bandwidth()/2).attr('dy','0.35em').style('fill','var(--color-fg)').style('font-weight','600').text(p=>BD.fmt(p.r));
+  el.style.minHeight=H+'px';
+}
+
+dash.draw('bars', el=>{
+  const d=dash.data('ind'); if(BD.fail(el,d))return;
+  const keys=el.getAttribute('data-keys').split(','); const names=(el.getAttribute('data-names')||'').split(',');
+  const hi=el.getAttribute('data-hi'); const vert=el.getAttribute('data-dir')==='v';
+  const data=keys.map((k,i)=>{const r=BD.byKey(k);return r?{k,r,v:+r.value,n:names[i]||r.label}:null;}).filter(Boolean);
+  if(!data.length){el.replaceChildren();return;}
+  if(!vert){hbars(el,data,p=>hi&&p.k===hi);return;}
+  el.replaceChildren();
+  const W=Math.max(280,el.clientWidth||320); const t=BD.tip(el);
+  const H=260,m={t:28,r:8,b:30,l:8};
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
+  const x=d3.scaleBand().domain(data.map(p=>p.n)).range([m.l,W-m.r]).padding(0.38);
+  const y=d3.scaleLinear().domain([0,d3.max(data,p=>p.v)*1.12]).range([H-m.b,m.t]);
+  const lastK=data[data.length-1].k;
+  const col=p=>p.k===lastK?(dash.colors[0]):'var(--cds-chart-muted)';
+  svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-axis)');
+  svg.append('g').selectAll('text').data(data).join('text').attr('x',p=>x(p.n)+x.bandwidth()/2).attr('y',H-m.b+18).attr('text-anchor','middle').text(p=>p.n);
+  const anim=BD.animate(el); const r=Math.min(8,x.bandwidth()/4);
+  const path=p=>{const x0=x(p.n),x1=x0+x.bandwidth(),y0=y(0),y1=y(p.v);const rr=Math.min(r,(y0-y1)/2);return `M${x0},${y0}V${y1+rr}Q${x0},${y1} ${x0+rr},${y1}H${x1-rr}Q${x1},${y1} ${x1},${y1+rr}V${y0}Z`;};
+  const zero=p=>{const x0=x(p.n),x1=x0+x.bandwidth(),y0=y(0);return `M${x0},${y0}V${y0}H${x1}V${y0}Z`;};
+  const bars=svg.append('g').selectAll('path').data(data).join('path').attr('d',p=>anim?zero(p):path(p)).style('fill',col)
+    .on('pointermove',(ev,p)=>BD.showTip(el,t,x(p.n)+x.bandwidth()/2,y(p.v),p.r.label+' · '+p.n,BD.fmt(p.r))).on('pointerleave',()=>{t.hidden=true;});
+  if(anim)bars.transition().duration(750).delay((p,i)=>i*90).ease(d3.easeCubicOut).attr('d',path);
+  svg.append('g').selectAll('text').data(data).join('text').attr('x',p=>x(p.n)+x.bandwidth()/2).attr('y',p=>y(p.v)-8).attr('text-anchor','middle').style('fill','var(--color-fg)').style('font-weight','600').style('font-size','13px').text(p=>BD.fmt(p.r));
+});
+
+const OFFICIAL=['fc_gdp_fy27_bb','fc_gdp_fy27_budget','fc_cpi_fy27_bb_target'];
+dash.draw('fcbars', el=>{
+  const d=dash.data('fc'); if(BD.fail(el,d))return;
+  const data=d.data.filter(r=>r.series===BD.state.fc).map(r=>({k:r.key,r,v:+r.value,n:r.label})).sort((a,b)=>b.v-a.v);
+  if(!data.length){el.replaceChildren();return;}
+  hbars(el,data,p=>OFFICIAL.includes(p.k));
+});
+
+dash.draw('ratings', tb=>{
+  const d=dash.data('ratings');
+  if(d.status==='loading')return;
+  tb.classList.remove('dash-skeleton');
+  tb.replaceChildren();
+  if(d.status!=='ok'){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.className='bd-err';td.textContent=d.status==='error'?'Ratings could not load.':'—';tr.appendChild(td);tb.appendChild(tr);return;}
+  d.data.forEach(r=>{const tr=document.createElement('tr');[r.agency,r.rating,r.outlook,d3.utcFormat('%d %b %Y')(new Date(r.action_date+'T00:00:00Z'))].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2&&/Negative/.test(v))td.className='bd-bad';if(i===2&&/Stable/.test(v))td.className='bd-good';tr.appendChild(td);});tb.appendChild(tr);});
+});
+</script>
