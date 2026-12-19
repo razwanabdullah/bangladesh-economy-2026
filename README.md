@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Tools** | JavaScript, D3.js, Python |
+| **Tools** | Python (data pipeline and build), D3.js, JavaScript |
 | **Data** | 71 indicators, 20 FY27 forecasts, 3 credit ratings, each with a source link |
 | **Sources** | Bangladesh Bank, BBS, EPB, Finance Division, IMF, World Bank, ADB, Fitch, Moody's, S&P |
 | **Period** | Dec 2025–Dec 2026 (FY26 and the first months of FY27) |
